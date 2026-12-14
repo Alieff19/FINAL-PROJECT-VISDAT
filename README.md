@@ -2,7 +2,7 @@
 
 > Dashboard visualisasi data interaktif berbasis web statis (*static frontend*) untuk proyek akhir mata kuliah **CAK4XBB3 Visualisasi Data** yang menganalisis hubungan antara nilai pasar skuad (Transfermarkt), produktivitas gol, distribusi wilayah, dan klasemen akhir 18 klub **BRI Super League 2025/2026** (I-League).
 
-🌐 Demo: `https://nama-kelompok.vercel.app` *(ganti dengan URL Vercel setelah deploy)*
+🌐 Demo: https://visdat-super-league.vercel.app/
 
 ---
 
@@ -49,7 +49,7 @@ Seluruh data pada dashboard ini merupakan gabungan data nyata musim 2025/2026 da
 
 ---
 
-## 🚀 Cara Menjalankan Secara Lokal & Deploy ke Vercel
+## 🚀 Cara Menjalankan Secara Lokal
 
 ### Menjalankan Secara Lokal
 Karena aplikasi ini murni *static frontend* tanpa proses *build*, Anda dapat menjalankannya dengan salah satu cara berikut:
@@ -64,11 +64,6 @@ Karena aplikasi ini murni *static frontend* tanpa proses *build*, Anda dapat men
    npx serve .
    ```
    Lalu buka `http://localhost:8080` (atau port yang ditampilkan) di browser.
-
-### Deploy ke Vercel
-1. Unggah seluruh file (`index.html`, `style.css`, `app.js`, `README.md`) ke repositori GitHub.
-2. Buka [Vercel](https://vercel.com/), pilih **Add New Project**, dan impor repositori tersebut.
-3. Biarkan **Framework Preset** pada `Other` dan **Build Command** kosong, lalu klik **Deploy**.
 
 ---
 
