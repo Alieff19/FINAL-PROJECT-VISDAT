@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRI Super League 2025/2026 — Analisis Skuad &amp; Klasemen</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Broadcast Header -->
+    <header class="site-header fade-in-up" style="animation-delay: 0.04s;">
+      <div class="brand-group">
+        <div class="league-logo-box">
+          <img
+            src="./logo-bri-super-league.png"
+            alt="Logo BRI Super League"
+            class="league-logo"
+          />
+        </div>
+        <div class="title-block">
+          <p class="eyebrow">BRI Super League 2025/2026 &middot; Rekapitulasi 34 Pekan</p>
+          <h1>Analisis Efisiensi Skuad &amp; Performa BRI Super League 2025/2026</h1>
+          <p class="subtitle">
+            Perbandingan nilai pasar skuad (Transfermarkt) terhadap perolehan poin klasemen akhir, produktivitas gol, dan sebaran wilayah klub.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <label for="islandFilter" class="filter-label">Wilayah Pulau</label>
+        <div class="select-wrapper">
+          <select id="islandFilter" aria-label="Filter berdasarkan wilayah pulau">
+            <option value="ALL">Semua Wilayah (18 Klub)</option>
+            <option value="Jawa">Jawa</option>
+            <option value="Sumatera">Sumatera</option>
+            <option value="Maluku-Papua">Maluku-Papua</option>
+            <option value="Kalimantan">Kalimantan</option>
+            <option value="Bali-Nusra">Bali-Nusra</option>
+            <option value="Sulawesi">Sulawesi</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4 KPI Scoreboard Strip -->
+    <section class="kpi-grid fade-in-up" style="animation-delay: 0.10s;" aria-label="Ringkasan Metrik Utama">
+      <article class="kpi-card kpi-gold">
+        <span class="kpi-label">Total Klub</span>
+        <div class="kpi-value" id="kpiTotalClubs">0</div>
+        <p class="kpi-foot" id="kpiClubsSub">Seluruh kontestan BRI Super League</p>
+      </article>
+
+      <article class="kpi-card kpi-green">
+        <span class="kpi-label">Rata-rata Nilai Pasar Skuad</span>
+        <div class="kpi-value" id="kpiAvgMarket">Rp 0.00 M</div>
+        <p class="kpi-foot">Miliar Rupiah per klub</p>
+      </article>
+
+      <article class="kpi-card kpi-green">
+        <span class="kpi-label">Total Gol Tercipta</span>
+        <div class="kpi-value" id="kpiTotalGoals">0</div>
+        <p class="kpi-foot" id="kpiGoalsSub">Akumulasi gol liga (34 pekan)</p>
+      </article>
+
+      <article class="kpi-card kpi-gold">
+        <span class="kpi-label">Rata-rata Usia Skuad</span>
+        <div class="kpi-value" id="kpiAvgAge">0.0 Thn</div>
+        <p class="kpi-foot">Rata-rata usia pemain tim</p>
+      </article>
+    </section>
+
+    <!-- 4 Visualizations Grid -->
+    <main class="charts-grid">
+      <section class="chart-card fade-in-up" style="animation-delay: 0.16s;">
+        <div class="card-header">
+          <h2>Efisiensi Nilai Pasar vs. Total Poin</h2>
+          <p class="card-subtitle">Korelasi nilai pasar skuad (Rp Miliar) dengan perolehan poin klasemen</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="scatterChart"></canvas>
+        </div>
+      </section>
+
+      <section class="chart-card fade-in-up" style="animation-delay: 0.22s;">
+        <div class="card-header">
+          <h2>Gol Dicetak (GM) vs. Kebobolan (GK)</h2>
+          <p class="card-subtitle">Perbandingan produktivitas gol dan jumlah kebobolan setiap klub</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="goalsChart"></canvas>
+        </div>
+      </section>
+
+      <section class="chart-card fade-in-up" style="animation-delay: 0.28s;">
+        <div class="card-header">
+          <div>
+            <h2>Peringkat Poin Klasemen Akhir</h2>
+            <p class="card-subtitle">
+              <span class="legend-item"><span class="legend-dot dot-gold"></span>1: Juara &amp; ACL Two</span>
+              <span class="legend-item"><span class="legend-dot dot-blue"></span>2: Kualifikasi ACL Two</span>
+              <span class="legend-item"><span class="legend-dot dot-neutral"></span>3–15: Bertahan</span>
+              <span class="legend-item"><span class="legend-dot dot-red"></span>16–18: Degradasi</span>
+            </p>
+          </div>
+        </div>
+        <div class="chart-container chart-container-tall">
+          <canvas id="rankingChart"></canvas>
+        </div>
+      </section>
+
+      <section class="chart-card fade-in-up" style="animation-delay: 0.34s;">
+        <div class="card-header">
+          <h2>Proporsi Total Poin per Wilayah</h2>
+          <p class="card-subtitle" id="doughnutSubtitle">Distribusi akumulasi poin liga berdasarkan pulau asal klub</p>
+        </div>
+        <div class="chart-container chart-container-tall">
+          <canvas id="regionChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- League Standings Table -->
+    <section class="table-card fade-in-up" style="animation-delay: 0.40s;" aria-label="Tabel Klasemen Liga">
+      <div class="table-header-row">
+        <div>
+          <h2>Klasemen Akhir &amp; Profil Skuad</h2>
+          <p class="card-subtitle">Data gabungan I-League dan Transfermarkt Indonesia Musim 2025/2026</p>
+        </div>
+        <div class="zone-legend">
+          <span class="zone-item"><span class="zone-swatch swatch-champ"></span>1 Juara &amp; AFC Champions League Two</span>
+          <span class="zone-item"><span class="zone-swatch swatch-qual"></span>2 Kualifikasi AFC Champions League Two</span>
+          <span class="zone-item"><span class="zone-swatch swatch-rel"></span>16–18 Degradasi</span>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th class="col-center">Pos</th>
+              <th>Klub</th>
+              <th>Wilayah</th>
+              <th class="col-center">M-S-K</th>
+              <th class="col-center">GM/GK</th>
+              <th class="col-center">SG</th>
+              <th class="col-center">Poin</th>
+              <th class="col-center">Usia Rata-rata</th>
+              <th class="col-center">Pemain Asing</th>
+              <th class="col-right">Nilai Pasar</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer fade-in-up" style="animation-delay: 0.44s;">
+      <div class="footer-content">
+        <div class="footer-brand">
+          CAK4XBB3 Visualisasi Data &middot; BRI Super League 2025/2026
+        </div>
+        <div class="footer-sources">
+          <span>Sumber:</span>
+          <a href="https://ileague.id/table/index/BRI_SUPER_LEAGUE_2025-26" target="_blank" rel="noopener noreferrer">
+            Klasemen BRI Super League 2025/2026 (I-League)
+          </a>
+          <span class="sep">&bull;</span>
+          <a href="https://www.transfermarkt.co.id/super-league/tabelle/wettbewerb/IN1L/saison_id/2025" target="_blank" rel="noopener noreferrer">
+            Transfermarkt Indonesia (Super League 25/26)
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

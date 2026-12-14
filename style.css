@@ -1,0 +1,575 @@
+/* ==========================================================================
+   BRI Super League 2025/2026 — Clean Editorial Light Theme
+   ========================================================================== */
+
+:root {
+  --bg-page: #f4f6f9;
+  --bg-card: #ffffff;
+  --bg-elevated: #f8fafc;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --brand-blue: #00529b;
+  --accent-qual: #0284c7;
+  --accent-neutral: #94a3b8;
+  --accent-green: #16a34a;
+  --accent-gold: #d97706;
+  --accent-red: #dc2626;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-md: 8px;
+  --radius-sm: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px 20px 36px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* ==========================================================================
+   Editorial Header with Official BRI Super League Logo
+   ========================================================================== */
+.site-header {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--brand-blue);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1 1 620px;
+}
+
+.league-logo-box {
+  flex-shrink: 0;
+  width: 74px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.league-logo {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.title-block .eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  margin-bottom: 3px;
+}
+
+.title-block h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  max-width: 720px;
+}
+
+.filter-panel {
+  flex: 0 0 auto;
+  min-width: 240px;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: "▾";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+  font-size: 0.85rem;
+}
+
+#islandFilter {
+  width: 100%;
+  appearance: none;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 34px 10px 12px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+#islandFilter:hover,
+#islandFilter:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+}
+
+/* ==========================================================================
+   KPI Scoreboard Strip
+   ========================================================================== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--brand-blue);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.kpi-card.kpi-gold {
+  border-left-color: var(--brand-blue);
+}
+
+.kpi-card.kpi-green {
+  border-left-color: var(--accent-green);
+}
+
+.kpi-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 2.5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.kpi-gold .kpi-value {
+  color: var(--brand-blue);
+}
+
+.kpi-green .kpi-value {
+  color: var(--accent-green);
+}
+
+.kpi-foot {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Charts Grid
+   ========================================================================== */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.chart-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.card-header h2,
+.table-header-row h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.card-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 14px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.dot-gold { background-color: var(--accent-gold); }
+.dot-blue { background-color: var(--accent-qual); }
+.dot-neutral { background-color: var(--accent-neutral); }
+.dot-red { background-color: var(--accent-red); }
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 330px;
+}
+
+.chart-container-tall {
+  height: 450px;
+}
+
+/* ==========================================================================
+   Standings Table
+   ========================================================================== */
+.table-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.table-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.zone-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.zone-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zone-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.swatch-champ { background-color: var(--accent-gold); }
+.swatch-qual { background-color: var(--accent-qual); }
+.swatch-rel { background-color: var(--accent-red); }
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 840px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.standings-table thead th {
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.standings-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.12s ease;
+}
+
+.standings-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.standings-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.standings-table td {
+  padding: 10px 14px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.standings-table tbody tr.zone-champ-row td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent-gold);
+}
+
+.standings-table tbody tr.zone-qual-row td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent-qual);
+}
+
+.standings-table tbody tr.zone-rel-row td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent-red);
+}
+
+.standings-table .col-center { text-align: center; }
+.standings-table .col-right { text-align: right; }
+
+.rank-badge {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.zone-champ-row .rank-badge {
+  color: var(--accent-gold);
+}
+
+.zone-qual-row .rank-badge {
+  color: var(--accent-qual);
+}
+
+.zone-rel-row .rank-badge {
+  color: var(--accent-red);
+}
+
+.club-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.club-crest {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.club-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.island-tag {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.gd-pos { color: var(--accent-green); font-weight: 600; }
+.gd-neg { color: var(--accent-red); font-weight: 600; }
+.gd-zero { color: var(--text-secondary); font-weight: 600; }
+
+.points-cell {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.market-cell {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.dashboard-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 16px 4px 4px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-sources {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-sources a {
+  color: var(--brand-blue);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.footer-sources a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container-tall {
+    height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 14px 12px 28px;
+  }
+
+  .site-header {
+    padding: 16px;
+  }
+
+  .brand-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .league-logo-box {
+    width: 62px;
+    height: 68px;
+  }
+
+  .filter-panel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card,
+  .table-card {
+    padding: 14px;
+  }
+
+  .chart-container {
+    height: 290px;
+  }
+
+  .chart-container-tall {
+    height: 380px;
+  }
+}
