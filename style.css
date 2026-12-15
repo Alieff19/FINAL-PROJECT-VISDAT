@@ -385,6 +385,29 @@ body {
   white-space: nowrap;
 }
 
+.standings-table thead th.sortable-th {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.standings-table thead th.sortable-th:hover {
+  color: var(--brand-blue);
+  background-color: #f1f5f9;
+}
+
+.standings-table thead th.sort-asc::after {
+  content: " ▲";
+  font-size: 0.65rem;
+  color: var(--brand-blue);
+}
+
+.standings-table thead th.sort-desc::after {
+  content: " ▼";
+  font-size: 0.65rem;
+  color: var(--brand-blue);
+}
+
 .standings-table tbody tr {
   border-bottom: 1px solid var(--border-subtle);
   transition: background-color 0.12s ease;

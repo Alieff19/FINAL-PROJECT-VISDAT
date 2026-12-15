@@ -532,6 +532,40 @@ function renderRegionChart(selectedIsland) {
   });
 }
 
+// Table sort state & current filtered dataset
+let currentSort = { key: "rank", direction: "asc" };
+let currentFilteredData = superLeagueData;
+
+/**
+ * Returns a sorted shallow copy of the provided club array.
+ */
+function getSortedData(data) {
+  const { key, direction } = currentSort;
+  const factor = direction === "asc" ? 1 : -1;
+
+  return [...data].sort((a, b) => {
+    const valA = a[key];
+    const valB = b[key];
+
+    if (typeof valA === "string") {
+      return valA.localeCompare(valB, "id") * factor;
+    }
+    return (valA - valB) * factor;
+  });
+}
+
+/**
+ * Updates sort indicator classes on table headers.
+ */
+function updateSortHeaders() {
+  document.querySelectorAll(".sortable-th").forEach((th) => {
+    th.classList.remove("sort-asc", "sort-desc");
+    if (th.dataset.sort === currentSort.key) {
+      th.classList.add(currentSort.direction === "asc" ? "sort-asc" : "sort-desc");
+    }
+  });
+}
+
 /**
  * Renders the responsive league standings table with zone strips.
  */
@@ -539,7 +573,9 @@ function renderStandingsTable(filteredData) {
   const tbody = document.getElementById("standingsBody");
   tbody.innerHTML = "";
 
-  filteredData.forEach((club) => {
+  const sortedData = getSortedData(filteredData);
+
+  sortedData.forEach((club) => {
     const tr = document.createElement("tr");
     if (club.rank === 1) {
       tr.classList.add("zone-champ-row");
@@ -583,6 +619,8 @@ function updateDashboard(selectedIsland) {
       ? superLeagueData
       : superLeagueData.filter((club) => club.island === selectedIsland);
 
+  currentFilteredData = filteredData;
+
   updateKPIs(filteredData, selectedIsland);
   renderScatterChart(filteredData);
   renderGoalsChart(filteredData);
@@ -597,6 +635,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   filterSelect.addEventListener("change", (event) => {
     updateDashboard(event.target.value);
+  });
+
+  document.querySelectorAll(".sortable-th").forEach((th) => {
+    th.addEventListener("click", () => {
+      const sortKey = th.dataset.sort;
+      const textKeys = new Set(["rank", "club", "island"]);
+
+      if (currentSort.key === sortKey) {
+        currentSort.direction = currentSort.direction === "asc" ? "desc" : "asc";
+      } else {
+        currentSort.key = sortKey;
+        currentSort.direction = textKeys.has(sortKey) ? "asc" : "desc";
+      }
+
+      updateSortHeaders();
+      renderStandingsTable(currentFilteredData);
+    });
   });
 
   updateDashboard("ALL");
