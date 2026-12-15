@@ -9,7 +9,7 @@
 ## 📊 Isi Dashboard (4 Visualisasi Chart.js)
 
 1. **Efisiensi Nilai Pasar vs. Total Poin (*Scatter Plot*)**  
-   Memetakan nilai pasar skuad dalam Miliar Rupiah (sumbu X) terhadap total poin akhir (sumbu Y) dengan penanda logo masing-masing klub serta *tooltip* interaktif (`#rank`, nama klub, wilayah, nilai pasar, poin).
+   Memetakan nilai pasar skuad dalam Miliar Rupiah (sumbu X) terhadap total poin akhir (sumbu Y) dengan penanda logo masing-masing klub, **garis kuadran rata-rata** nilai pasar & poin, serta *tooltip* interaktif (`#rank`, nama klub, wilayah, nilai pasar, poin).
 2. **Perbandingan Gol Dicetak vs. Kebobolan (*Grouped Bar Chart*)**  
    Membandingkan produktivitas gol (`GM` berwarna hijau) dan jumlah kebobolan (`GK` berwarna merah) per klub beserta informasi selisih gol (`SG`) pada *tooltip*.
 3. **Peringkat Poin Klasemen Akhir (*Horizontal Bar Chart*)**  
@@ -23,7 +23,7 @@
 
 * **Filter Wilayah Real-Time:** Dropdown filter berdasarkan pulau (`ALL`, `Jawa`, `Sumatera`, `Maluku-Papua`, `Kalimantan`, `Bali-Nusra`, `Sulawesi`) yang memperbarui 4 kartu KPI, seluruh grafik, serta tabel klasemen secara langsung.
 * **KPI Scoreboard dengan Animasi Count-Up:** 4 metrik utama (*Total Klub*, *Rata-rata Nilai Pasar Skuad*, *Total Gol Tercipta*, *Rata-rata Usia Skuad*) beranimasi naik dari `0` ke nilai target saat halaman dimuat maupun saat filter diubah.
-* **Tabel Klasemen Responsif:** Menampilkan rincian `Pos`, `Klub`, `Wilayah`, `M-S-K`, `GM/GK`, `SG`, `Poin`, `Usia Rata-rata`, `Pemain Asing`, dan `Nilai Pasar` lengkap dengan indikator strip warna zona klasemen di sisi kiri baris.
+* **Tabel Klasemen Responsif & Interaktif:** Menampilkan rincian `Pos`, `Klub`, `Wilayah`, `M-S-K`, `GM/GK`, `SG`, `Poin`, `Usia Rata-rata`, `Pemain Asing`, dan `Nilai Pasar` lengkap dengan indikator strip warna zona klasemen serta fitur **sorting kolom** (klik header kolom untuk mengurutkan naik/turun).
 * **Animasi Masuk & Responsivitas:** Efek transisi `@keyframes fadeInUp` saat elemen dimuat serta tata letak responsif untuk perangkat desktop, tablet, dan ponsel.
 
 ---
