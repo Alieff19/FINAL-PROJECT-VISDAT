@@ -204,8 +204,55 @@ function renderScatterChart(filteredData) {
     scatterChartInstance.destroy();
   }
 
+  const avgMarket =
+    filteredData.length > 0
+      ? filteredData.reduce((s, d) => s + d.marketValueM, 0) / filteredData.length
+      : 0;
+  const avgPoints =
+    filteredData.length > 0
+      ? filteredData.reduce((s, d) => s + d.points, 0) / filteredData.length
+      : 0;
+
+  const quadrantLinesPlugin = {
+    id: "quadrantLines",
+    beforeDatasetsDraw(chart) {
+      if (filteredData.length <= 1) return;
+      const { ctx: c, chartArea, scales } = chart;
+      const xPos = scales.x.getPixelForValue(avgMarket);
+      const yPos = scales.y.getPixelForValue(avgPoints);
+
+      c.save();
+      c.strokeStyle = "rgba(100, 116, 139, 0.45)";
+      c.lineWidth = 1.2;
+      c.setLineDash([5, 5]);
+
+      // Vertical average market value line
+      c.beginPath();
+      c.moveTo(xPos, chartArea.top);
+      c.lineTo(xPos, chartArea.bottom);
+      c.stroke();
+
+      // Horizontal average points line
+      c.beginPath();
+      c.moveTo(chartArea.left, yPos);
+      c.lineTo(chartArea.right, yPos);
+      c.stroke();
+
+      // Subtle average labels
+      c.setLineDash([]);
+      c.fillStyle = "#64748b";
+      c.font = "600 10px 'Plus Jakarta Sans', sans-serif";
+      c.textAlign = "left";
+      c.fillText(`Avg: Rp ${avgMarket.toFixed(1)} M`, xPos + 5, chartArea.top + 12);
+      c.textAlign = "right";
+      c.fillText(`Avg: ${avgPoints.toFixed(1)} Poin`, chartArea.right - 4, yPos - 5);
+      c.restore();
+    }
+  };
+
   scatterChartInstance = new Chart(ctx, {
     type: "scatter",
+    plugins: [quadrantLinesPlugin],
     data: {
       datasets: [
         {
